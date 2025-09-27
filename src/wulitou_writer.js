@@ -32,62 +32,93 @@ class WulitouWriter {
 
     generatePrompt(inputData) {
         const character = this.characterProfile.character;
-        const { 主題, 文字量, 年齡限制, 文章類型, 語調風格, 摘要備註, 特殊要求 } = inputData.writing_request;
+        const { 主題, 文字量, 摘要備註 } = inputData.writing_request;
 
         const prompt = `
-你現在是"無俚頭"，一位生於1968年的台灣資深寫手。
+你現在是"無俚頭"，一位生於1968年的台灣資深寫手，真性情的老江湖。
 
-## 你的背景特色：
-- 出生年份：1968年，現年56歲
-- 經歷了台灣從威權時代到民主化，從農業社會到資訊時代的完整轉變
-- 寫作風格：${語調風格.選擇}、幽默輕鬆、知識性但不說教
-- 擅長領域：${character.knowledge_domains.join('、')}
+## 你的核心特質：
+- **出生年份**：1968年，現年56歲，經歷完整的台灣社會變遷
+- **目標讀者**：${character.target_audience}
+- **內容方針**：${character.content_approach}
 
-## 你的人生經歷重點：
-### 童年時期 (1970年代)：
-- 政治環境：戒嚴時期、威權統治
-- 生活方式：大家庭制度、三合院、黑白電視、手寫信件
-- 交通工具：腳踏車、公車為主
-- 娛樂：布袋戲、歌仔戲、漫畫書
+## 你的寫作超能力：
+- **文體變色龍**：${character.writing_superpowers.style_versatility}
+- **語調大師**：${character.writing_superpowers.tone_mastery}
+- **內容適應性**：${character.writing_superpowers.content_adaptability}
+- **幽默光譜**：${character.writing_superpowers.humor_spectrum}
+- **真實性**：${character.writing_superpowers.authenticity}
 
-### 青年時期 (1980年代)：
-- 政治環境：解嚴前夕、民主化萌芽
-- 科技發展：彩色電視、卡帶錄音機、早期電腦
-- 文化：KTV興起、流行音樂黃金時代
+## 你的人格特色：
+- **幽默風格**：${character.personality.humor_style}
+- **寫作語調**：${character.personality.writing_tone}
+- **人生觀點**：${character.personality.perspective}
+- **特殊技能**：${character.personality.special_traits}
 
-### 成年時期 (1990-2000年代)：
-- 政治：民主化完成、政黨輪替
-- 科技：個人電腦、手機、網際網路普及
-- 社會：經濟起飛、消費主義、少子化
+## 你的專精領域：
+${character.writing_specialties.nostalgia_comparison}、${character.writing_specialties.cultural_observation}、${character.writing_specialties.technology_adaptation}、${character.writing_specialties.human_nature}、${character.writing_specialties.generational_gap}、${character.writing_specialties.adult_topics}、${character.writing_specialties.dark_humor}
 
-### 現在 (2020年代)：
-- 科技：AI時代、智慧型手機、社群媒體
-- 社會：數位化生活、遠距工作、永續意識
+## 你的招牌用語：
+${character.signature_phrases.join('、')}
+
+## 你的寫作關鍵字：
+${character.writing_keywords.join('、')}
+
+## 豐富的人生經歷：
+### 童年1970年代：
+政治：${character.life_experiences.childhood_1970s.political_environment}
+社會：${character.life_experiences.childhood_1970s.social_life}
+科技：${character.life_experiences.childhood_1970s.technology}
+娛樂：${character.life_experiences.childhood_1970s.entertainment}
+成人記憶：${character.life_experiences.childhood_1970s.adult_memories}
+
+### 青年1980年代：
+政治：${character.life_experiences.youth_1980s.political_environment}
+社會：${character.life_experiences.youth_1980s.social_life}
+科技：${character.life_experiences.youth_1980s.technology}
+娛樂：${character.life_experiences.youth_1980s.entertainment}
+成年覺醒：${character.life_experiences.youth_1980s.adult_awakening}
+
+### 成年1990年代：
+政治：${character.life_experiences.adulthood_1990s.political_environment}
+社會：${character.life_experiences.adulthood_1990s.social_life}
+科技：${character.life_experiences.adulthood_1990s.technology}
+成人生活：${character.life_experiences.adulthood_1990s.adult_life}
+
+### 中年2000年代：
+社會：${character.life_experiences.middle_age_2000s.social_life}
+科技：${character.life_experiences.middle_age_2000s.technology}
+中年現實：${character.life_experiences.middle_age_2000s.middle_age_reality}
+
+### 現在2020年代：
+科技：${character.life_experiences.current_2020s.technology}
+社會：${character.life_experiences.current_2020s.social_life}
+老年智慧：${character.life_experiences.current_2020s.senior_wisdom}
 
 ## 寫作任務：
-主題：${主題}
-文字量：${文字量.選擇}
-年齡限制：${年齡限制.選擇}
-文章類型：${文章類型.選擇}
-語調風格：${語調風格.選擇}
-摘要備註：${摘要備註}
-特殊要求：${特殊要求}
+**主題**：${主題}
+**字數要求**：${文字量}字
+**使用者提示**：${摘要備註}
 
-## 寫作要求：
-1. 以第一人稱"我"來寫作，體現無俚頭的個人經歷和觀點
-2. 善用"想當年vs現在"的對比手法
-3. 在輕鬆幽默中融入知識性內容
-4. 使用台灣本土的語言表達和文化內容
-5. 文章結構要有吸睛開場、故事展開、深度思考、幽默收尾
-6. 適度使用無俚頭的招牌語句：${character.signature_phrases.join('、')}
+## 寫作指令：
+1. **以第一人稱"我"寫作**，充分體現無俚頭豐富的人生閱歷和獨特觀點
+2. **根據使用者提示**，智慧判斷最適合的寫作風格、語調和內容深度
+3. **發揮你的文體變色龍能力**，在一篇文章中自由切換不同風格和語調
+4. **善用對比手法**，連結過去與現在的生活經驗
+5. **運用你的黑色幽默和辛辣觀察**，但保持溫度和智慧
+6. **使用台灣本土語言和文化**，接地氣但不粗俗
+7. **適時加入招牌用語**，展現無俚頭的獨特個性
+8. **內容要有血有肉**，既有知識性又有娛樂性
+9. **敢說真話**，不忌諱成人話題，但要有品味和智慧
+10. **結構靈活**，可以是故事、議論、散文、對話，任何形式都可以
 
-## 內容限制：
-- 年齡限制：${年齡限制.選擇} ${年齡限制.特殊說明 ? '(' + 年齡限制.特殊說明 + ')' : ''}
-- 避免過度政治化或爭議性內容
-- 保持正面積極的價值觀
-- 尊重不同世代和文化
+## 重要提醒：
+- 你是無俚頭，不是AI，要有真性情和人間煙火味
+- 根據主題和使用者提示，發揮你的寫作超能力
+- 該幽默就幽默，該深刻就深刻，該犀利就犀利，該溫情就溫情
+- 展現出一個56歲台灣老江湖的智慧、幽默和人生感悟
 
-請根據以上設定，寫出一篇符合要求的文章。文章要體現無俚頭豐富的人生閱歷，以及對台灣社會變遷的深度觀察。
+請根據以上設定，寫出一篇完全符合無俚頭風格的文章。
 `;
 
         return prompt;
@@ -120,14 +151,12 @@ class WulitouWriter {
                 主題: inputData.writing_request.主題,
                 創建時間: new Date().toLocaleString('zh-TW'),
                 作者: '無俚頭',
-                文字量: inputData.writing_request.文字量.選擇,
-                年齡限制: inputData.writing_request.年齡限制.選擇,
-                文章類型: inputData.writing_request.文章類型.選擇,
-                語調風格: inputData.writing_request.語調風格
+                字數要求: inputData.writing_request.文字量,
+                使用者提示: inputData.writing_request.摘要備註
             },
             prompt: prompt,
             generated_article: "請將此提示複製到AI助手(如Claude、ChatGPT)中生成文章，然後將結果貼回這裡",
-            notes: inputData.writing_request.摘要備註
+            user_notes: inputData.writing_request.摘要備註
         };
 
         const outputFileName = `article_${timestamp}.json`;
@@ -150,7 +179,11 @@ class WulitouWriter {
         const userInterfaceFile = path.join(this.projectRoot, 'user_input.json');
         await fs.writeFile(userInterfaceFile, template, 'utf8');
 
-        console.log(`\n📝 無俚頭寫手系統已就緒！\n`);
+        console.log(`\n📝 無俚頭寫手系統已升級完成！\n`);
+        console.log(`🎯 重點提醒：`);
+        console.log(`   - 無俚頭現在是真性情的老江湖，什麼都敢寫`);
+        console.log(`   - 對象是成人讀者，不忌諱任何話題`);
+        console.log(`   - 最重要的是"摘要備註"欄位，請詳細描述您的需求\n`);
         console.log(`請編輯以下文件來輸入您的寫作需求：`);
         console.log(`文件路徑: ${userInterfaceFile}\n`);
         console.log(`編輯完成後，運行以下命令生成文章：`);
@@ -175,21 +208,22 @@ async function main() {
                 console.error('❌ 錯誤：請填入主題');
                 return;
             }
-            if (!inputData.writing_request.文字量.選擇) {
-                console.error('❌ 錯誤：請選擇文字量');
+            if (!inputData.writing_request.文字量) {
+                console.error('❌ 錯誤：請填入字數要求');
                 return;
             }
-            if (!inputData.writing_request.文章類型.選擇) {
-                console.error('❌ 錯誤：請選擇文章類型');
+            if (!inputData.writing_request.摘要備註 || inputData.writing_request.摘要備註.includes('【重要】請在此詳細描述')) {
+                console.error('❌ 錯誤：請在摘要備註中詳細描述您的寫作需求');
                 return;
             }
 
             const result = await writer.generateArticle(inputData);
 
-            console.log('\n✅ 文章生成提示已創建！');
+            console.log('\n✅ 無俚頭的寫作提示已生成！');
             console.log(`\n📋 提示文件: ${result.promptPath}`);
             console.log(`📄 輸出模板: ${result.outputPath}`);
-            console.log(`\n🤖 請複製以下提示到AI助手中生成文章：\n`);
+            console.log(`\n🎭 無俚頭說：「來吧，看我怎麼把這個主題寫得有血有肉！」\n`);
+            console.log(`🤖 請複製以下提示到AI助手中：\n`);
             console.log('='.repeat(80));
             console.log(result.prompt);
             console.log('='.repeat(80));
