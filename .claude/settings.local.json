@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\n🎨 優化無俚頭寫作風格並新增靈活生成模式\n\n- 調整無俚頭角色設定：增加知識性幽默、台客風格、謹慎使用髒話\n- 新增三種文章生成方式：prompt生成、直接生成、Claude Code生成\n- 改善寫作風格：不強調年齡、增加知識性內容、保持無俚頭搞笑特色\n- 提供更靈活的使用選擇，適應不同使用場景\n\n🤖 Generated with [Claude Code](https://claude.ai/code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
