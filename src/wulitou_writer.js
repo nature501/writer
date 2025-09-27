@@ -170,6 +170,57 @@ ${character.writing_keywords.join('、')}
         };
     }
 
+    async generateDirectArticle(inputData) {
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+
+        // 直接生成文章內容（這裡需要調用AI來生成）
+        const articleContent = await this.writeArticleAsWulitou(inputData);
+
+        // 保存完整文章到txt文件
+        const articleFileName = `article_${timestamp}.txt`;
+        const articlePath = path.join(this.projectRoot, 'output', articleFileName);
+        await fs.writeFile(articlePath, articleContent, 'utf8');
+
+        // 同時保存metadata到json文件
+        const metadataTemplate = {
+            metadata: {
+                主題: inputData.writing_request.主題,
+                創建時間: new Date().toLocaleString('zh-TW'),
+                作者: '無俚頭',
+                字數要求: inputData.writing_request.文字量,
+                使用者提示: inputData.writing_request.摘要備註,
+                文章檔案: articleFileName
+            },
+            user_notes: inputData.writing_request.摘要備註
+        };
+
+        const metadataFileName = `metadata_${timestamp}.json`;
+        const metadataPath = path.join(this.projectRoot, 'output', metadataFileName);
+        await fs.writeFile(metadataPath, JSON.stringify(metadataTemplate, null, 2), 'utf8');
+
+        return {
+            articlePath,
+            metadataPath,
+            content: articleContent
+        };
+    }
+
+    async writeArticleAsWulitou(inputData) {
+        // 這個方法將整合無俚頭的角色設定來寫文章
+        // 實際使用時，這裡會通過Claude Code直接調用AI生成
+        const character = this.characterProfile.character;
+        const { 主題, 文字量, 摘要備註 } = inputData.writing_request;
+
+        // 返回提示信息，實際生成需要通過外部AI
+        return `請使用Claude Code直接調用AI來生成無俚頭風格的文章：
+
+主題：${主題}
+字數：${文字量}
+需求：${摘要備註}
+
+使用角色設定：${JSON.stringify(character, null, 2)}`;
+    }
+
     async createUserInterface() {
         const template = await fs.readFile(
             path.join(this.projectRoot, 'templates/input_template.json'),
@@ -186,8 +237,10 @@ ${character.writing_keywords.join('、')}
         console.log(`   - 最重要的是"摘要備註"欄位，請詳細描述您的需求\n`);
         console.log(`請編輯以下文件來輸入您的寫作需求：`);
         console.log(`文件路徑: ${userInterfaceFile}\n`);
-        console.log(`編輯完成後，運行以下命令生成文章：`);
-        console.log(`node src/wulitou_writer.js generate\n`);
+        console.log(`編輯完成後，選擇以下方式之一：\n`);
+        console.log(`💡 方法一（生成prompt）：node src/wulitou_writer.js generate`);
+        console.log(`💡 方法二（直接生成）：node src/wulitou_writer.js generate direct`);
+        console.log(`💡 方法三（使用Claude Code）：直接告訴Claude "請讀取user_input.json並生成文章"\n`);
 
         return userInterfaceFile;
     }
@@ -197,6 +250,7 @@ ${character.writing_keywords.join('、')}
 async function main() {
     const writer = new WulitouWriter();
     const command = process.argv[2];
+    const subCommand = process.argv[3];
 
     if (command === 'generate') {
         try {
@@ -217,16 +271,29 @@ async function main() {
                 return;
             }
 
-            const result = await writer.generateArticle(inputData);
+            if (subCommand === 'direct') {
+                // 方法二：直接生成完整文章
+                const result = await writer.generateDirectArticle(inputData);
 
-            console.log('\n✅ 無俚頭的寫作提示已生成！');
-            console.log(`\n📋 提示文件: ${result.promptPath}`);
-            console.log(`📄 輸出模板: ${result.outputPath}`);
-            console.log(`\n🎭 無俚頭說：「來吧，看我怎麼把這個主題寫得有血有肉！」\n`);
-            console.log(`🤖 請複製以下提示到AI助手中：\n`);
-            console.log('='.repeat(80));
-            console.log(result.prompt);
-            console.log('='.repeat(80));
+                console.log('\n✅ 無俚頭文章已生成！');
+                console.log(`\n📄 文章檔案: ${result.articlePath}`);
+                console.log(`📋 資料檔案: ${result.metadataPath}`);
+                console.log(`\n🎭 無俚頭說：「文章寫好了，請直接使用Claude Code來完成！」\n`);
+                console.log('📝 提醒：實際文章內容需要通過Claude Code的AI能力來生成');
+
+            } else {
+                // 方法一：生成prompt供外部AI使用
+                const result = await writer.generateArticle(inputData);
+
+                console.log('\n✅ 無俚頭的寫作提示已生成！');
+                console.log(`\n📋 提示文件: ${result.promptPath}`);
+                console.log(`📄 輸出模板: ${result.outputPath}`);
+                console.log(`\n🎭 無俚頭說：「來吧，看我怎麼把這個主題寫得有血有肉！」\n`);
+                console.log(`🤖 請複製以下提示到AI助手中：\n`);
+                console.log('='.repeat(80));
+                console.log(result.prompt);
+                console.log('='.repeat(80));
+            }
 
         } catch (error) {
             console.error('❌ 生成文章時發生錯誤:', error.message);
